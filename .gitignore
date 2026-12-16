@@ -1,0 +1,38 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+
+# Android
+android/local.properties
+android/.gradle/
+android/.kotlin/
+android/captures/
+android/app/build/
+android/build/
+
+# Secrets — never commit (GitHub Actions injects these from repo secrets)
+android/nexthour.properties
+android/app/appname.jks
+android/key.properties
+android/app/google-services.json
+ios/GoogleService-Info.plist
+*.jks
+*.keystore
+.env
+
+# Misc
+.idea/
+*.iml
+.DS_Store
+
+# Local Firebase/signing material (injected by GitHub Actions from secrets)
+ios/GoogleService-Info.plist
+android/app/*.jks
+android/app/.cxx/
+android/.cxx/
+**/.cxx/

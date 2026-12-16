@@ -1,0 +1,20 @@
+group 'in.appyflow.paytm'
+version '1.0'
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace "in.appyflow.paytm"
+    compileSdk 34
+
+    defaultConfig {
+        minSdkVersion 23
+    }
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+}
+
+dependencies {
+    implementation 'androidx.annotation:annotation:1.7.1'
+}

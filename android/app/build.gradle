@@ -1,0 +1,124 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+    id "com.google.firebase.crashlytics"
+}
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+
+
+// For release APK or Bundle
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('nexthour.properties')
+if (keystorePropertiesFile.exists()) {
+   keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def flutterCompileSdk = (localProperties.getProperty('flutter.compileSdkVersion') ?: '36').toInteger()
+def flutterMinSdk = (localProperties.getProperty('flutter.minSdkVersion') ?: '24').toInteger()
+def flutterTargetSdk = (localProperties.getProperty('flutter.targetSdkVersion') ?: '36').toInteger()
+
+android {
+    namespace = 'com.mediacity.nexthour'
+    compileSdk = flutterCompileSdk
+    ndkVersion = flutter.ndkVersion
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    // libtorrent JNI keep handled via proguard-rules.pro
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+
+    defaultConfig {
+        multiDexEnabled true
+        applicationId "com.mediacity.nexthour"
+        minSdkVersion flutterMinSdk
+        targetSdkVersion flutterTargetSdk
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+    }
+
+    // For release APK or Bundle (GitHub Actions recreates nexthour.properties + appname.jks from secrets)
+
+   signingConfigs {
+       release {
+           if (keystorePropertiesFile.exists()) {
+               keyAlias keystoreProperties['keyAlias']
+               keyPassword keystoreProperties['keyPassword']
+               storeFile file(keystoreProperties['storeFile'])
+               storePassword keystoreProperties['storePassword']
+           }
+       }
+   }
+
+    buildTypes {
+        release {
+            // Signing with the debug keys for now, so `flutter run --release` works.
+
+            // For release APK or Bundle
+            signingConfig signingConfigs.release
+            // signingConfig signingConfigs.debug
+
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation 'phonepe.intentsdk.android.release:IntentSDK:2.4.1'
+    implementation 'org.jfrog.cardinalcommerce.gradle:cardinalmobilesdk:2.2.7-2'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation('com.google.android.exoplayer:exoplayer:2.19.1')
+    implementation platform('com.google.firebase:firebase-bom:28.2.0')
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.appcompat:appcompat-resources:1.6.1'
+
+    // Free open-source torrent streaming (TorrentStream-Android vendored in
+    // src/main/java + libtorrent4j native). Zero server storage/bandwidth.
+    implementation 'org.libtorrent4j:libtorrent4j:2.0.6-26'
+    implementation 'org.libtorrent4j:libtorrent4j-android-arm:2.0.6-26'
+    implementation 'org.libtorrent4j:libtorrent4j-android-arm64:2.0.6-26'
+    implementation 'org.libtorrent4j:libtorrent4j-android-x86:2.0.6-26'
+    implementation 'org.libtorrent4j:libtorrent4j-android-x86_64:2.0.6-26'
+
+}
+
+
