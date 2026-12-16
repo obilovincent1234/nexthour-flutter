@@ -171,7 +171,7 @@ class APIData {
   static const String appName = 'Moviflare';
 
   // Replace with your app secret key
-  static const String secretKey = "0869bcdf-742c-409f-b77b-c525319a638d";
+  static const String secretKey = "YOUR_SECRET_KEY";
 
   // Replace with your android app id name
   static const String androidAppId = 'ENTER_PACKAGE_NAME_HERE';
