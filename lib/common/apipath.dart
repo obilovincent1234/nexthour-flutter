@@ -1,6 +1,6 @@
 class APIData {
   // Replace with your domain link : http://example.com/public/
-  static const String domainLink = "https://yourdomain.com/";
+  static const String domainLink = "https://moviflare.tech/";
 
   static const String domainApiLink = domainLink + "api/";
 
@@ -168,10 +168,10 @@ class APIData {
   static const String ebookAllFile = domainLink + "images/ebook/all_file/";
 
   // Replace with your app name
-  static const String appName = 'ENTER_APP_NAME_HERE';
+  static const String appName = 'Moviflare';
 
   // Replace with your app secret key
-  static const String secretKey = "YOUR_SECRET_KEY";
+  static const String secretKey = "0869bcdf-742c-409f-b77b-c525319a638d";
 
   // Replace with your android app id name
   static const String androidAppId = 'ENTER_PACKAGE_NAME_HERE';
