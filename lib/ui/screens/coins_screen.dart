@@ -55,7 +55,11 @@ class CoinsScreenState extends State<CoinsScreen> {
     final p = Provider.of<CoinProvider>(context);
 
     return Scaffold(
-      appBar: customAppBar(context, "Coins".tr()),
+      appBar: AppBar(
+        title: Text("Coins".tr()),
+        centerTitle: true,
+        backgroundColor: Theme.of(context).primaryColorDark,
+      ),
       body: RefreshIndicator(
         onRefresh: () async {
           await p.fetchBalance();

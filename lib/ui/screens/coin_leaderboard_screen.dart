@@ -86,7 +86,11 @@ class CoinLeaderboardScreenState extends State<CoinLeaderboardScreen>
     final myWeekRank = mine['week_rank'];
 
     return Scaffold(
-      appBar: customAppBar(context, "Top earners".tr()),
+      appBar: AppBar(
+        title: Text("Top earners".tr()),
+        centerTitle: true,
+        backgroundColor: Theme.of(context).primaryColorDark,
+      ),
       body: Column(
         children: [
           if (myWeekRank != null)

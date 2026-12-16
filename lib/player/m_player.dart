@@ -183,7 +183,7 @@ class _MyCustomPlayerState extends State<MyCustomPlayer>
 
       _videoPlayerController = VideoPlayerController.networkUrl(
         Uri.parse(widget.url),
-        httpHeaders: _activeHeaders.isEmpty ? null : _activeHeaders,
+        httpHeaders: _activeHeaders,
       );
       await _videoPlayerController!.initialize();
 

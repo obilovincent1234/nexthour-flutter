@@ -91,7 +91,7 @@ class CoinTasksScreenState extends State<CoinTasksScreen> {
       case 'invite_friend':
         return Icons.group_outlined;
       case 'first_rental':
-        return Icons.popcorn_shop_outlined;
+        return Icons.movie_outlined;
       default:
         return Icons.star_outline;
     }
@@ -102,7 +102,11 @@ class CoinTasksScreenState extends State<CoinTasksScreen> {
     final p = Provider.of<CoinProvider>(context);
 
     return Scaffold(
-      appBar: customAppBar(context, "Earn coins".tr()),
+      appBar: AppBar(
+        title: Text("Earn coins".tr()),
+        centerTitle: true,
+        backgroundColor: Theme.of(context).primaryColorDark,
+      ),
       body: RefreshIndicator(
         onRefresh: () async {
           await p.fetchTasks();
